@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Master Architect | V19 Pro Studio</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="ai.css">
+</head>
+<body class="flex flex-col lg:flex-row">
+    <aside class="sidebar p-6 no-scrollbar">
+        <header class="flex items-center gap-3 mb-10">
+            <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                <i data-lucide="layout-template" class="text-white w-5 h-5"></i>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-lg tracking-tighter">STUDIO <span class="text-emerald-500">V19</span></h1>
+                <p class="text-[9px] text-zinc-500 uppercase tracking-widest font-bold text-nowrap">Elite UI Architect</p>
+            </div>
+        </header>
+
+        <div class="space-y-6 flex-1 overflow-y-auto lg:overflow-visible">
+            <div>
+                <label class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-3 block">Assets</label>
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="upload-zone p-6 text-center glass" onclick="document.getElementById('faceInput').click()">
+                        <img id="facePreview" class="w-16 h-16 rounded-full mx-auto mb-2 object-cover hidden border-2 border-emerald-500">
+                        <div id="imagePlaceholder">
+                            <i data-lucide="user-circle" class="mx-auto mb-1 text-zinc-600"></i>
+                            <p class="text-[10px] text-zinc-400">Identity Image</p>
+                        </div>
+                        <input type="file" id="faceInput" hidden accept="image/*" onchange="handleImage(this)">
+                    </div>
+
+                    <div class="upload-zone p-6 text-center glass" onclick="document.getElementById('pdfInput').click()">
+                        <i data-lucide="file-text" class="mx-auto mb-1 text-zinc-600"></i>
+                        <p class="text-[10px] text-zinc-400" id="pdfStatus">Resume PDF</p>
+                        <input type="file" id="pdfInput" hidden accept="application/pdf" onchange="handlePDF(this)">
+                    </div>
+                </div>
+                <textarea id="extractedText" class="hidden"></textarea>
+            </div>
+            
+            <div id="qrSection" class="p-4 rounded-xl bg-white/5 border border-white/10 text-center hidden">
+                <h3 class="text-[10px] font-black text-white uppercase mb-2">Scan Preview</h3>
+                <div id="qrcode" class="mx-auto"></div>
+            </div>
+        </div>
+
+        <div class="mt-6 pt-6 border-t border-white/5 bg-panel sticky bottom-0">
+            <button onclick="generatePortfolio()" id="genBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-4 rounded-xl flex items-center justify-center gap-3 transition-all active:scale-95 shadow-xl shadow-emerald-900/20">
+                <span class="loader" id="loader"></span>
+                <i data-lucide="wand-2" id="btnIcon" class="w-4 h-4"></i>
+                <span>GENERATE ARCHITECTURE</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-h-screen">
+        <header class="h-16 border-b border-white/5 flex items-center px-4 justify-between bg-black/40 backdrop-blur-xl z-20">
+            <div class="device-selector flex items-center gap-2 bg-white/5 p-1 rounded-xl">
+                <button id="deskBtn" onclick="setDevice('desktop')" class="nav-link btn-active">Desktop</button>
+                <button id="mobBtn" onclick="setDevice('mobile')" class="nav-link btn-inactive">Mobile</button>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="downloadCode()" class="nav-link bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">Export Code</button>
+            </div>
+        </header>
+        <div id="preview-viewport">
+            <div class="iframe-container">
+                <iframe id="preview" srcdoc="<body style='background:#020617; display:flex; align-items:center; justify-content:center; height:100vh; color:#334155; font-family:sans-serif; text-align:center;'><p style='letter-spacing:8px; font-weight:900; font-size:12px;'>AWAITING ARCHITECTURE...</p></body>"></iframe>
+            </div>
+        </div>
+    </main>
+    <script src="ai.js"></script>
+</body>
+</html>
